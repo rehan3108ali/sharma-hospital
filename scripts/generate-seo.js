@@ -9,7 +9,7 @@ async function readSiteUrl() {
   if (process.env.SITE_URL || process.env.VITE_SITE_URL) {
     return process.env.SITE_URL || process.env.VITE_SITE_URL;
   }
-  for (const filename of ['.env.production', '.env']) {
+  for (const filename of ['.env.production', '.env.local', '.env']) {
     try {
       const contents = await readFile(path.join(projectRoot, filename), 'utf8');
       const match = contents.match(/^\s*(?:SITE_URL|VITE_SITE_URL)\s*=\s*['"]?([^\r\n'"]+)['"]?\s*$/m);
@@ -18,7 +18,8 @@ async function readSiteUrl() {
       // Environment files are optional for local builds.
     }
   }
-  return '';
+  // Use the live Vercel domain when no build-time SITE_URL override is set.
+  return 'https://sharma-hospital-eight.vercel.app';
 }
 
 const rawSiteUrl = await readSiteUrl();

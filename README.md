@@ -18,7 +18,7 @@ npm run preview
 
 ## Production SEO and deployment
 
-Set `SITE_URL` to the final public HTTPS domain before creating the production build. The build then writes the canonical URL, `og:url`, `robots.txt`, `sitemap.xml`, and the Hospital JSON-LD URL fields for that domain.
+The production build writes the canonical URL, `og:url`, `robots.txt`, `sitemap.xml`, and Hospital JSON-LD URL fields for `https://sharma-hospital-eight.vercel.app`. Set `SITE_URL` to a custom public HTTPS domain in the hosting environment if you later connect one.
 
 For local preview on PowerShell:
 
@@ -28,7 +28,7 @@ npm run build
 npm run preview
 ```
 
-You can also copy `.env.example` to `.env.production` and replace the sample domain. Do not deploy while `SITE_URL` is unset; the build will intentionally omit canonical and sitemap URLs rather than publish localhost or a fake domain.
+For a local preview, set `SITE_URL` to the intended public URL before running the build. The live Vercel domain is used by default when no override is present.
 
 ## Contact form email delivery
 
