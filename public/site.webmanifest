@@ -1,0 +1,14 @@
+{
+  "name": "Sharma Hospital & Clinic",
+  "short_name": "Sharma Hospital",
+  "description": "Multispecialty care in Mansarovar, Jaipur since 1999.",
+  "lang": "en-IN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#083b73",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
